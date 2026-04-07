@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dari Aku, untukmu Jihan</title>
+    <style>
+      :root {
+        --bg: #0b0f1a;
+        --card: rgba(255, 255, 255, 0.08);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.72);
+        --line: rgba(255, 255, 255, 0.14);
+        --accent: #ffb703;
+        --accent2: #8ecae6;
+        --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        --radius: 18px;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(900px 600px at 12% 12%, rgba(142, 202, 230, 0.22), transparent 55%),
+          radial-gradient(900px 600px at 88% 18%, rgba(255, 183, 3, 0.18), transparent 55%),
+          radial-gradient(900px 600px at 40% 92%, rgba(131, 56, 236, 0.14), transparent 50%),
+          var(--bg);
+        overflow: hidden;
+      }
+
+      .cover {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        position: fixed;
+        inset: 0;
+        isolation: isolate;
+        background-image: url("foto.jpg"), url("foto.jpg.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+        transition: opacity 520ms cubic-bezier(.2,.8,.2,1), transform 520ms cubic-bezier(.2,.8,.2,1), filter 520ms cubic-bezier(.2,.8,.2,1);
+      }
+
+      .cover::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(900px 600px at 12% 12%, rgba(142, 202, 230, 0.22), transparent 55%),
+          radial-gradient(900px 600px at 88% 18%, rgba(255, 183, 3, 0.18), transparent 55%),
+          radial-gradient(900px 600px at 40% 92%, rgba(131, 56, 236, 0.14), transparent 50%),
+          rgba(11, 15, 26, 0.58);
+        z-index: 0;
+      }
+
+      .cover-card {
+        width: min(520px, 100%);
+        padding: 26px 22px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .cover-photo {
+        width: 160px;
+        height: 160px;
+        border-radius: 999px;
+        object-fit: cover;
+        display: block;
+        margin: 0 auto 14px auto;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      }
+
+      .cover-title {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 0 0 6px 0;
+        font-size: 40px;
+        letter-spacing: 0.3px;
+      }
+
+      .cover-title .name,
+      .cover-title .amp,
+      .cover-photo,
+      .cover-kicker,
+      #recipient-name,
+      .btn {
+        transition: transform 720ms cubic-bezier(.2,.8,.2,1), opacity 720ms cubic-bezier(.2,.8,.2,1);
+        will-change: transform, opacity;
+      }
+
+      body:not(.is-ready) .cover-title .name-left {
+        transform: translateX(-46px);
+        opacity: 0;
+      }
+
+      body:not(.is-ready) .cover-title .name-right {
+        transform: translateX(46px);
+        opacity: 0;
+      }
+
+      body:not(.is-ready) .cover-title .amp {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+
+      body:not(.is-ready) .cover-photo {
+        transform: translateY(-28px) scale(0.98);
+        opacity: 0;
+      }
+
+      body:not(.is-ready) .cover-kicker,
+      body:not(.is-ready) #recipient-name {
+        transform: translateY(10px);
+        opacity: 0;
+      }
+
+      body:not(.is-ready) .btn {
+        transform: translateY(28px);
+        opacity: 0;
+      }
+
+      .cover-photo { transition-delay: 90ms; }
+      .cover-title .name-left { transition-delay: 170ms; }
+      .cover-title .amp { transition-delay: 230ms; }
+      .cover-title .name-right { transition-delay: 210ms; }
+      .cover-kicker { transition-delay: 300ms; }
+      #recipient-name { transition-delay: 340ms; }
+      .btn { transition-delay: 420ms; }
+
+      .cover-kicker {
+        margin: 0;
+        color: var(--muted);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      #recipient-name {
+        margin: 10px 0 18px 0;
+        font-weight: 650;
+        font-size: 18px;
+        color: white;
+      }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), #fb8500);
+        color: #151515;
+        font-weight: 700;
+        box-shadow: 0 10px 22px rgba(251, 133, 0, 0.25);
+      }
+
+      .btn:active { transform: translateY(1px); }
+
+      main {
+        position: fixed;
+        inset: 0;
+        overflow: auto;
+        padding: 28px 18px 44px;
+        isolation: isolate;
+        background-image: url("foto.jpg"), url("foto.jpg.jpeg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(8px);
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 520ms cubic-bezier(.2,.8,.2,1), transform 520ms cubic-bezier(.2,.8,.2,1), filter 520ms cubic-bezier(.2,.8,.2,1), visibility 0ms linear 520ms;
+      }
+
+      main::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(900px 600px at 12% 12%, rgba(142, 202, 230, 0.22), transparent 55%),
+          radial-gradient(900px 600px at 88% 18%, rgba(255, 183, 3, 0.18), transparent 55%),
+          radial-gradient(900px 600px at 40% 92%, rgba(131, 56, 236, 0.14), transparent 50%),
+          rgba(11, 15, 26, 0.74);
+        z-index: 0;
+      }
+
+      body.is-open .cover {
+        opacity: 0;
+        transform: translateY(-10px) scale(1.02);
+        filter: blur(10px);
+        pointer-events: none;
+      }
+
+      body.is-open main {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0px);
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 520ms cubic-bezier(.2,.8,.2,1), transform 520ms cubic-bezier(.2,.8,.2,1), filter 520ms cubic-bezier(.2,.8,.2,1), visibility 0ms;
+      }
+
+      .container { width: min(880px, 100%); margin: 0 auto; position: relative; z-index: 1; }
+
+      .wish {
+        min-height: calc(100vh - 28px);
+        display: grid;
+        align-content: center;
+        gap: 14px;
+        padding: 8px 2px 18px;
+        text-align: center;
+      }
+
+      .wish-card {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 18px;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+        padding: 18px 16px;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .wish-kicker {
+        margin: 0 0 6px 0;
+        color: var(--muted);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: 12px;
+      }
+
+      .wish-title {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.25;
+      }
+
+      .wish-text {
+        margin: 10px 0 0 0;
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.75;
+      }
+
+      .wish-quote {
+        margin: 14px auto 0;
+        width: min(720px, 100%);
+        text-align: center;
+        padding: 10px 12px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+        font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      }
+
+      .wish-quote blockquote {
+        margin: 0;
+        font-style: italic;
+        font-size: 16px;
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .wish-quote figcaption {
+        margin-top: 8px;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .wish-card,
+      .wish-quote,
+      .prewed,
+      .music-btn {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 700ms cubic-bezier(.2,.8,.2,1), transform 700ms cubic-bezier(.2,.8,.2,1);
+      }
+
+      body.is-open .wish-card { opacity: 1; transform: translateY(0); transition-delay: 140ms; }
+      body.is-open .wish-quote { opacity: 1; transform: translateY(0); transition-delay: 240ms; }
+      body.is-open .prewed { opacity: 1; transform: translateY(0); transition-delay: 320ms; }
+
+      .prewed {
+        padding: 8px 2px 18px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .prewed-header { text-align: center; }
+
+      .prewed-header h2 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.02em;
+      }
+
+      .prewed-header p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .prewed-track {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 8px 4px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .prewed-track::-webkit-scrollbar { height: 10px; }
+      .prewed-track::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
+      .prewed-track::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.06); border-radius: 999px; }
+
+      .prewed-item {
+        scroll-snap-align: center;
+        flex: 0 0 auto;
+        width: min(280px, 76vw);
+        aspect-ratio: 3 / 4;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .prewed-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transform: scale(1.01);
+      }
+
+      .prewed-hint {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (min-width: 720px) {
+        .prewed { padding: 8px 0 22px; }
+        .wish { padding: 8px 0 22px; }
+        .prewed-track {
+          overflow: visible;
+          padding: 10px 0 6px;
+          scroll-snap-type: none;
+          justify-content: center;
+        }
+        .prewed-item { width: 240px; }
+      }
+
+      .music-btn {
+        position: fixed;
+        right: 14px;
+        bottom: 14px;
+        z-index: 5;
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(0, 0, 0, 0.35);
+        color: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(14px);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font-weight: 650;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+        pointer-events: none;
+      }
+
+      body.is-open .music-btn { opacity: 1; transform: translateY(0); pointer-events: auto; transition-delay: 360ms; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cover, main,
+        .cover-title .name,
+        .cover-title .amp,
+        .cover-photo,
+        .cover-kicker,
+        #recipient-name,
+        .btn,
+        .wish-card,
+        .wish-quote,
+        .prewed,
+        .music-btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="cover">
+      <div class="cover-card">
+        <img class="cover-photo" src="foto.jpg" data-fallback="foto.jpg.jpeg" alt="Foto Kevin &amp; Jihan" onerror="var f=this.getAttribute('data-fallback'); if(f && this.src.indexOf(f)===-1){this.src=f;} else {this.style.display='none'}" />
+        <h1 class="cover-title" hidden>
+          <span class="name name-left"></span>
+          <span class="amp"></span>
+          <span class="name name-right"></span>
+        </h1>
+        <p class="cover-kicker"></p>
+        <div id="recipient-name">Untuk Kamu</div>
+        <button class="btn" type="button" onclick="bukaKartu()">Buka Kartu</button>
+      </div>
+    </section>
+
+    <main>
+      <div class="container">
+        <section class="wish" aria-label="Ucapan">
+          <div class="wish-card">
+            <p class="wish-kicker">Dari aku</p>
+            <h2 class="wish-title">Untukmu Nonaku Jihan Aulia Radiska</h2>
+            <p class="wish-text">
+             Terima kasih sudah hadir dalam hidupku, memang ini masih sebentar, tapi aku gk akan main - main dengan niatku
+             terimakasih sudah mau menjadi tujuanku, makasih sudah mau mempersilahkan aku datang
+             terimakasih yg paling besar untuk kamu Jihan Aulia Radika
+              Semoga setiap hari selalu dipenuhi hal-hal kecil yang membuat mu semakin percaya dan jatuh cinta lagi, lagi, dan lagi.
+              Semoga kita selalu senantiasa di lindungi Allah swt. di kabulkan segala Hajat kita di permudah segala urusan kita Aamiin.
+            </p>
+          </div>
+          <figure class="wish-quote" aria-label="Kutipan">
+            <blockquote>“Marriage is the golden ring in a chain whose beginning is a glance and whose ending is eternity.”</blockquote>
+            <figcaption>(Khalil Gibran)</figcaption>
+          </figure>
+          <div class="prewed-hint">Scroll ke bawah untuk melihat foto</div>
+        </section>
+
+        <section class="prewed" aria-label="Foto">
+          <div class="prewed-header">
+            <h2>Sedikit</h2>
+            <p>Tiga potret kecil tentang kita.</p>
+          </div>
+          <div class="prewed-track" aria-label="Galeri foto">
+            <div class="prewed-item">
+              <img class="prewed-photo" src="prewed-1.jpg" data-fallback="prewed-1.jpg.jpeg" alt="Foto 1" onerror="var f=this.getAttribute('data-fallback'); if(f && this.src.indexOf(f)===-1){this.src=f;} else {this.style.display='none'}" />
+            </div>
+            <div class="prewed-item">
+              <img class="prewed-photo" src="prewed-2.jpg" data-fallback="prewed-2.jpg.jpeg" alt="Foto 2" onerror="var f=this.getAttribute('data-fallback'); if(f && this.src.indexOf(f)===-1){this.src=f;} else {this.style.display='none'}" />
+            </div>
+            <div class="prewed-item">
+              <img class="prewed-photo" src="prewed-3.jpg" data-fallback="prewed-3.jpg.jpeg" alt="Foto 3" onerror="var f=this.getAttribute('data-fallback'); if(f && this.src.indexOf(f)===-1){this.src=f;} else {this.style.display='none'}" />
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <button class="music-btn" id="music-toggle" type="button" aria-pressed="false" onclick="toggleMusic()">Musik: Off</button>
+
+    <audio id="bgm" preload="metadata" loop>
+      <source src="lagu.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var to = params.get("to") || params.get("for") || "";
+        if (to) {
+          try {
+            to = decodeURIComponent(to.replace(/\+/g, " "));
+          } catch (e) {}
+          to = to.trim();
+        }
+        var recipientEl = document.getElementById("recipient-name");
+        if (recipientEl && to) recipientEl.textContent = "Untuk " + to;
+
+        window.requestAnimationFrame(function () {
+          document.body.classList.add("is-ready");
+        });
+
+        window.setTimeout(syncMusicUI, 0);
+      })();
+
+      function syncMusicUI() {
+        var btn = document.getElementById("music-toggle");
+        var audio = document.getElementById("bgm");
+        if (!btn || !audio) return;
+        var playing = !audio.paused;
+        btn.textContent = playing ? "Musik: On" : "Musik: Off";
+        btn.setAttribute("aria-pressed", playing ? "true" : "false");
+      }
+
+      function startMusic() {
+        var audio = document.getElementById("bgm");
+        if (!audio) return;
+        var srcEl = audio.querySelector("source");
+        var src = srcEl ? srcEl.getAttribute("src") : "";
+        if (!src) return;
+        audio.volume = 0.65;
+        audio.play().then(syncMusicUI).catch(syncMusicUI);
+      }
+
+      function toggleMusic() {
+        var audio = document.getElementById("bgm");
+        if (!audio) return;
+        var srcEl = audio.querySelector("source");
+        var src = srcEl ? srcEl.getAttribute("src") : "";
+        if (!src) return;
+        if (audio.paused) {
+          startMusic();
+        } else {
+          audio.pause();
+          syncMusicUI();
+        }
+      }
+
+      function bukaKartu() {
+        document.body.classList.add("is-open");
+        var mainEl = document.querySelector("main");
+        if (mainEl) mainEl.scrollTop = 0;
+        startMusic();
+      }
+    </script>
+  </body>
+</html>
